@@ -1373,6 +1373,12 @@ function hotList(spKey) {
     <ul class="list">${ranked.map(h => `<li><button class="btn ghost small" style="float:right" data-act="hotGo" data-id="${h.id}">Show</button><span class="t">${esc(h.name)}</span> <span style="color:#bd0026;letter-spacing:2px">${stars(h.sp[key])}</span><br><span class="sub">${esc(h.region)} · ${esc(h.access)}</span></li>`).join('') || '<li class="sub">No public-land hotspots recorded for this species. It’s mostly on private land.</li>'}</ul>
     <p class="sub">${esc(window.HOTSPOT_NOTE || '')}</p>`, { tall: true, kind: 'hot' });
 }
+/* Gold stars: road access to a recommended block. Always shown; tap for the block's details. */
+for (const h of HOT) if (h.star) {
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'goldstar'; el.textContent = '★'; el.setAttribute('aria-label', h.name);
+  el.addEventListener('click', e => { e.stopPropagation(); hotSheet(h.id); });
+  new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([h.star[1], h.star[0]]).addTo(map);
+}
 actions.hotList = () => hotList();
 actions.hotListSp = b => { state.sp[b.dataset.k] = true; state.vis.heat = true; LS.set('vis', state.vis); applyVisibility(); updateHeat(); scheduleRefresh(); hotList(b.dataset.k); };
 actions.hotGo = b => {

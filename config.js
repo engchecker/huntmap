@@ -8,7 +8,7 @@
                 non-commercial API, which must not be used once the app earns money.
 */
 window.HM_CONFIG = {
-  version: '2.2',
+  version: '2.2.1',
   linzKey: '',
   openMeteoKey: '',
   privacyUrl: 'https://engchecker.github.io/huntmap/privacy.html',
